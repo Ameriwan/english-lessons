@@ -18,10 +18,7 @@ function greeting() {
 }
 
 async function render() {
-  const [week, decks] = await Promise.all([
-    loadJSON("week").catch(() => ({})),
-    loadJSON("decks").catch(() => ({ decks: [] })),
-  ]);
+  const week = await loadJSON("week").catch(() => ({}));
   const day = store.get("days", {})[today()] || {};
   const [zh, en] = greeting();
   const n = streak();
@@ -29,14 +26,6 @@ async function render() {
   app.append(h("div", { class: "hello" },
     h("div", {}, h("h1", {}, zh), h("div", { class: "muted" }, en)),
     h("div", { class: "streak", title: "連續練習天數 Day streak" }, `🔥 ${n}`, h("small", {}, "天 days"))));
-
-  const newest = (decks.decks || []).filter(d => d.kind === "unit")
-    .sort((a, b) => (b.updated || "").localeCompare(a.updated || "") || b.unit_no - a.unit_no)[0];
-  if (newest && daysAgo(newest.updated) <= 7) {
-    app.append(h("a", { class: "tile", href: "decks.html", style: "margin-bottom:16px;border-color:var(--warm)" },
-      h("span", { class: "ico" }, "🆕"),
-      h("div", {}, h("b", {}, "有新卡片！New cards"), h("span", {}, `${newest.title_en} ${newest.title_zh}`))));
-  }
 
   // today's checklist
   const list = h("ul", { class: "checklist" });
@@ -97,11 +86,6 @@ async function render() {
 
 function tile(href, ico, zh, en, cls = "") {
   return h("a", { class: "tile " + cls, href }, h("span", { class: "ico" }, ico), h("div", {}, h("b", {}, zh), h("span", {}, en)));
-}
-
-function daysAgo(iso) {
-  if (!iso) return 999;
-  return Math.floor((Date.now() - new Date(iso + "T00:00:00").getTime()) / 86400000);
 }
 
 render();
