@@ -91,7 +91,7 @@ class AudioBank:
 
     def render(self, enabled):
         AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-        todo = [t for t in self.texts.values() if not (AUDIO_DIR / audio_name(t)).exists()]
+        todo = [t for t in self.texts.values() if not self.has(t)]  # missing or broken (empty) clips
         if todo and not enabled:
             print(f"  audio: skipped {len(todo)} new clips (--no-audio)")
         elif todo:
@@ -110,7 +110,9 @@ class AudioBank:
     @staticmethod
     async def _edge(text, path):
         import edge_tts
-        await asyncio.wait_for(edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path)), 30)
+        import os
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None  # aiohttp ignores it otherwise
+        await asyncio.wait_for(edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, proxy=proxy).save(str(path)), 30)
 
     @staticmethod
     async def _google(text, path):
@@ -267,7 +269,24 @@ def anki_models():
         ],
         css=CARD_CSS,
     )
-    return vocab, pairs, mistakes
+    sentence = genanki.Model(
+        stable_id("model:sentence:v1"),
+        "Everyday English · Sentences",
+        fields=[{"name": n} for n in ["English", "Chinese", "Focus", "Audio", "Level", "Topic", "ID"]],
+        templates=[
+            {"name": "1 Shadow 跟讀",
+             "qfmt": '<div class="hint">🎧 聽，然後跟著唸 3 次 · Listen and repeat ×3</div>'
+                     '<div class="en">{{English}}</div>' + SAY,
+             "afmt": '<div class="en">{{English}}</div>' + SAY + '<hr id="answer"><div class="zh">{{Chinese}}</div>'
+                     '{{#Focus}}<div class="tip">💡 {{Focus}}</div>{{/Focus}}'},
+            {"name": "2 中文 → English",
+             "qfmt": '<div class="zh">{{Chinese}}</div><div class="hint">用英文說出整句 · Say the whole sentence</div>',
+             "afmt": '<div class="zh">{{Chinese}}</div><hr id="answer"><div class="en">{{English}}</div>' + SAY
+                     + '{{#Focus}}<div class="tip">💡 {{Focus}}</div>{{/Focus}}'},
+        ],
+        css=CARD_CSS,
+    )
+    return vocab, pairs, mistakes, sentence
 
 
 def sound_tag(name):
@@ -334,9 +353,35 @@ def main():
             m["id"] = "m-" + hashlib.sha1((m.get("wrong", "") + "|" + m.get("correct", "")).encode()).hexdigest()[:8]
     mistakes = [m for m in mistakes if m.get("wrong") and m.get("correct")]
 
+    # topic decks: content/topics/index.json lists them, one CSV each (shadowing reuses sentences.csv)
+    topics = []
+    topic_ids = set()
+    for t in (read_json(CONTENT / "topics" / "index.json", {}) or {}).get("decks", []):
+        if not t.get("publish", True):
+            continue
+        if t.get("type") == "shadowing":
+            rows = [s for s in shadow if s.get("english")]
+        else:
+            rows = read_csv(CONTENT / "topics" / f"{t['id']}.csv")
+            need = ("wrong", "correct") if t.get("type") == "fix" else ("english",)
+            good = []
+            for r in rows:
+                if not r.get("id") or not all(r.get(k) for k in need):
+                    warn(f"topics/{t['id']}.csv: incomplete row skipped: {r}")
+                elif r["id"] in topic_ids or r["id"] in seen:
+                    warn(f"topics/{t['id']}.csv: duplicate id {r['id']} skipped")
+                else:
+                    topic_ids.add(r["id"])
+                    good.append(r)
+            rows = good
+        if rows:
+            topics.append(dict(t, rows=rows))
+        else:
+            warn(f"topic deck {t.get('id')} has no rows")
+
     print(f"  {len(vocab_rows)} vocab rows in {len(units)} units, released: {released or 'none'}")
     print(f"  {len(lessons)} lessons, {len(sounds)} sounds, {len(pairs)} sound pairs, "
-          f"{len(shadow)} shadowing sentences, {len(mistakes)} mistakes")
+          f"{len(shadow)} shadowing sentences, {len(mistakes)} mistakes, {len(topics)} topic decks")
 
     # ---- audio
     bank = AudioBank()
@@ -354,6 +399,13 @@ def main():
         bank.want(s.get("english"))
     for m in mistakes:
         bank.want(m["correct"])
+    for t in topics:
+        for r in t["rows"]:
+            if t["type"] == "fix":
+                bank.want(r["correct"])
+            elif t["type"] == "vocab":
+                bank.want(r["english"])
+                bank.want(r.get("example"))
     for part in test.get("parts", []):
         for item in part.get("items", []):
             if part.get("kind") == "listen":
@@ -380,19 +432,20 @@ def main():
     def media_for(names):
         return [str(AUDIO_DIR / n) for n in names if n and (AUDIO_DIR / n).exists()]
 
-    def finish_deck(deck_id, title_en, title_zh, desc_zh, kind, deck, media, fingerprint, unit_no=None):
+    def finish_deck(deck_id, title_en, title_zh, desc_zh, kind, deck, media, fingerprint, unit_no=None,
+                    bundle="everything"):
         file = f"{deck_id}.apkg"
         path = DECK_DIR / file
         old = old_decks.get(deck_id)
         changed = not old or old.get("fingerprint") != fingerprint or not path.exists()
         if changed:
             genanki.Package(deck, media_files=sorted(set(media))).write_to_file(str(path))
-        built_decks.append((deck, media))
+        built_decks.append((bundle, deck, media))
         decks_out.append({
             "id": deck_id, "file": "decks/" + file, "title_en": title_en, "title_zh": title_zh,
             "desc_zh": desc_zh, "kind": kind, "unit_no": unit_no, "cards": count_cards(deck),
             "notes": len(deck.notes), "updated": TODAY if changed else old.get("updated", TODAY),
-            "fingerprint": fingerprint,
+            "fingerprint": fingerprint, "_bundle": bundle,
         })
 
     def count_cards(deck):
@@ -402,7 +455,7 @@ def main():
         return total
 
     if genanki:
-        m_vocab, m_pairs, m_mistakes = anki_models()
+        m_vocab, m_pairs, m_mistakes, m_sentence = anki_models()
         for n in released:
             unit = units.get(n)
             if not unit:
@@ -464,21 +517,78 @@ def main():
             finish_deck("my-mistakes", "My mistakes", "我的錯誤句子",
                         f"上課時說錯的句子，練習改正（{len(mistakes)} 句）", "mistakes", deck, media_for(media), fp)
 
-        if built_decks:
-            fp = fingerprint_of([d["fingerprint"] for d in decks_out])
-            old = old_decks.get("everything")
-            path = DECK_DIR / "everything.apkg"
+        for t in topics:
+            name = f"English 英文::Topics 主題::{t['title_en']} {t['title_zh']}"
+            deck = genanki.Deck(stable_id("deck:topic:" + t["id"]), name)
+            tags = ["topic", "topic-" + t["id"]]
+            media = []
+            for r in t["rows"]:
+                if t["type"] == "fix":
+                    fa = audio_name(r["correct"]) if bank.has(r["correct"]) else ""
+                    media.append(fa)
+                    note = genanki.Note(
+                        model=m_mistakes,
+                        fields=[r["wrong"], r["correct"], r.get("chinese", ""), r.get("note", ""), sound_tag(fa), r["id"]],
+                        guid=genanki.guid_for("topic", r["id"]), tags=tags)
+                elif t["type"] == "shadowing":
+                    fa = audio_name(r["english"]) if bank.has(r["english"]) else ""
+                    media.append(fa)
+                    note = genanki.Note(
+                        model=m_sentence,
+                        fields=[r["english"], r.get("chinese", ""), r.get("focus_zh", ""), sound_tag(fa),
+                                r.get("level", ""), r.get("topic", ""), r["id"]],
+                        guid=genanki.guid_for("shadow", r["id"]), tags=tags + [f"level{r.get('level') or 1}"])
+                else:
+                    a1 = audio_name(r["english"]) if bank.has(r["english"]) else ""
+                    a2 = audio_name(r["example"]) if r.get("example") and bank.has(r["example"]) else ""
+                    media += [a1, a2]
+                    note = genanki.Note(
+                        model=m_vocab,
+                        fields=[r["english"], r.get("chinese", ""), r.get("ipa", ""), r.get("sounds_like", ""),
+                                sound_tag(a1), r.get("example", ""), r.get("example_zh", ""), sound_tag(a2),
+                                r.get("tip_zh", ""), r["id"]],
+                        guid=genanki.guid_for("topic", r["id"]), tags=tags)
+                deck.add_note(note)
+            fp = fingerprint_of([n.fields for n in deck.notes])
+            unit_word = {"fix": "句", "shadowing": "句"}.get(t["type"], "個")
+            finish_deck("topic-" + t["id"], t["title_en"], t["title_zh"],
+                        f"{t.get('desc_zh', '')}（{len(t['rows'])} {unit_word}）", "topic", deck, media_for(media), fp,
+                        bundle="topics")
+
+        def make_bundle(bundle_id, title_en, title_zh, desc_zh, kind):
+            parts = [d for d in decks_out if d.get("_bundle") == bundle_id]
+            if not parts:
+                return
+            fp = fingerprint_of([d["fingerprint"] for d in parts])
+            old = old_decks.get(bundle_id)
+            path = DECK_DIR / f"{bundle_id}.apkg"
             changed = not old or old.get("fingerprint") != fp or not path.exists()
             if changed:
-                all_media = sorted({m for _, media in built_decks for m in media})
-                genanki.Package([d for d, _ in built_decks], media_files=all_media).write_to_file(str(path))
-            decks_out.insert(0, {
-                "id": "everything", "file": "decks/everything.apkg", "title_en": "Everything so far",
-                "title_zh": "全部卡片（推薦）", "kind": "bundle", "unit_no": None,
-                "desc_zh": "包含目前所有的課、發音和錯誤句子。重複匯入也不會重複，只會更新。",
-                "cards": sum(d["cards"] for d in decks_out), "notes": sum(d["notes"] for d in decks_out),
+                members = [(d, m) for b, d, m in built_decks if b == bundle_id]
+                all_media = sorted({x for _, m in members for x in m})
+                genanki.Package([d for d, _ in members], media_files=all_media).write_to_file(str(path))
+            return {
+                "id": bundle_id, "file": f"decks/{bundle_id}.apkg", "title_en": title_en,
+                "title_zh": title_zh, "kind": kind, "unit_no": None, "desc_zh": desc_zh,
+                "cards": sum(d["cards"] for d in parts), "notes": sum(d["notes"] for d in parts),
                 "updated": TODAY if changed else old.get("updated", TODAY), "fingerprint": fp,
-            })
+            }
+
+        # Topic decks stay out of "Everything": Anki shows new cards deck by deck in name order,
+        # so they would otherwise come before the units she's working through.
+        topics_bundle = make_bundle(
+            "topics", "All topic decks", "全部主題卡片",
+            "一次下載所有主題卡片（救命句、聊天回應、中式英文、動詞片語、台灣生活、節日、跟讀）。"
+            "和「全部卡片」分開，想多練再加。", "topic")
+        everything = make_bundle(
+            "everything", "Everything so far", "全部卡片（推薦）",
+            "包含目前所有的課、發音和錯誤句子。重複匯入也不會重複，只會更新。", "bundle")
+        if topics_bundle:
+            decks_out.insert(next(i for i, d in enumerate(decks_out) if d["kind"] == "topic"), topics_bundle)
+        if everything:
+            decks_out.insert(0, everything)
+        for d in decks_out:
+            d.pop("_bundle", None)
 
     # remove decks that are no longer published
     keep = {d["file"].split("/")[-1] for d in decks_out}

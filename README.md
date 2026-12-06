@@ -10,7 +10,7 @@ Focus: **pronunciation** and **everyday conversation**. Works on phone and lapto
 | Page | For | What it does |
 |---|---|---|
 | 首頁 Home | her | Today's checklist, 🔥 streak, this week's homework |
-| 卡片 Decks | her | Download Anki decks (one "Everything" bundle + one per unit) |
+| 卡片 Decks | her | Download Anki decks (one "Everything" bundle + one per unit, plus optional topic decks) |
 | 測驗 Quiz | her | 6 modes: EN→中, 中→EN, listen, fill-in, spelling, say-it (speech recognition); review missed words; fix-your-mistakes |
 | 發音 Sounds | her | 9 problem sounds for Mandarin speakers: how-to in Chinese, practice words, mic check, record & compare, minimal-pair listening game |
 | 跟讀 Shadow | her | 45 sentences in 3 levels, slow mode, auto-shadow ×5, word-by-word mic check |
@@ -35,7 +35,28 @@ content/
   shadowing/sentences.csv
   level-test.json            the placement test
   mistakes.csv               her mistakes → "My Mistakes" deck
+  topics/index.json          extra topic decks (titles, "publish": true/false)
+  topics/*.csv               one CSV per topic deck
 ```
+
+## Topic decks
+
+Extra decks that aren't tied to the weekly unit release. They're published straight away and live under
+**English 英文 › Topics 主題** in Anki. They are left out of "Everything" on purpose: Anki shows new cards
+deck by deck in name order, so they would jump ahead of the units. "All topic decks" bundles them instead.
+
+| Deck | Notes | Type |
+|---|---|---|
+| Survival phrases 救命句 | 24 | vocab: *I didn't catch that.*, *What's this called in English?* |
+| Reactions & replies 聊天回應 | 24 | vocab: *Me neither.*, *Sounds good.*, *I'm sorry to hear that.* |
+| Common Chinglish fixes 中式英文改正 | 30 | fix-it: ❌ *Open the light.* → ✅ *Turn on the light.* |
+| Everyday phrasal verbs 動詞片語 | 24 | vocab: *turn on*, *find out*, *run out of* |
+| Life in Taiwan 台灣生活 | 24 | vocab: *night market*, *EasyCard*, *garbage truck* |
+| Holidays & celebrations 節日 | 25 | vocab: *red envelope*, *Mid-Autumn Festival*, *New Year's resolution* |
+| Shadowing sentences 跟讀句子 | 45 | built from `shadowing/sentences.csv`: listen & repeat, 中文 → English |
+
+To add a topic: add a CSV to `content/topics/` (vocab columns: `id,english,chinese,ipa,sounds_like,example,example_zh,tip_zh`;
+fix-it columns: `id,wrong,correct,chinese,note`), list it in `topics/index.json`, and build. IDs must be unique.
 
 Everything in `docs/data`, `docs/audio` and `docs/decks` is generated — don't edit by hand.
 

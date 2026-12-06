@@ -1,0 +1,25 @@
+﻿id,english,chinese,ipa,sounds_like,example,example_zh,tip_zh
+rx-01,That's great!,太好了！,/ˈðæts ˈɡreɪt/,thats-GRAYT,You got the job? That's great!,你找到工作了？太好了！,great 唸 GRAYT，不是 greet
+rx-02,Oh no!,喔不！糟了！,/oʊ ˈnoʊ/,oh-NO,Oh no! I forgot my umbrella.,糟了！我忘了帶傘。,
+rx-03,No way!,不會吧！怎麼可能！,/ˌnoʊ ˈweɪ/,no-WAY,No way! You met Jay Chou?,不會吧！你遇到周杰倫？,表示非常驚訝，不一定是拒絕
+rx-04,I'm sorry to hear that.,聽到這個我很遺憾。,/aɪm ˈsɑri tə ˈhɪr ˌðæt/,aim-SAH-ree-tuh-HEER-that,Your dog is sick? I'm sorry to hear that.,你的狗生病了？聽到這個真難過。,對方說壞消息時用，不是在道歉
+rx-05,Congratulations!,恭喜！,/kənˌɡrætʃəˈleɪʃənz/,kun-grach-uh-LAY-shunz,Congratulations on your new baby!,恭喜你生寶寶！,結尾一定有 -s；重音在 LAY；恭喜某事用 on
+rx-06,Good for you!,真替你高興！做得好！,/ˈɡʊd fɚ ju/,GOOD-fer-yoo,You ran five kilometers? Good for you!,你跑了五公里？真棒！,
+rx-07,Me too.,我也是。,/ˌmi ˈtu/,mee-TOO,"""I love night markets."" ""Me too!""",「我好愛夜市。」「我也是！」,回答肯定句用 Me too
+rx-08,Me neither.,我也不。,/ˌmi ˈniðɚ/,mee-NEE-ther,"""I don't like durian."" ""Me neither.""",「我不喜歡榴槤。」「我也不喜歡。」,回答否定句要用 Me neither，不是 Me too；th 要咬舌
+rx-09,Sounds good.,好啊；聽起來不錯。,/ˌsaʊndz ˈɡʊd/,sowndz-GOOD,Lunch at noon? Sounds good.,中午吃午餐？好啊。,答應邀約最常用的一句
+rx-10,I see.,我懂了；原來如此。,/aɪ ˈsi/,eye-SEE,"Oh, I see. So the store is closed today.",喔，原來如此，所以店今天沒開。,
+rx-11,That's too bad.,真可惜。,/ˈðæts ˌtu ˈbæd/,thats-too-BAD,It's raining? That's too bad.,下雨了？真可惜。,bad 的 /æ/ 嘴巴要張大，不要唸成 bed
+rx-12,Lucky you!,你好幸運！真好！,/ˈlʌki ˌju/,LUH-kee-yoo,You're going to Japan? Lucky you!,你要去日本？真好！,
+rx-13,"Wow, that's amazing!",哇，太厲害了！,/waʊ ˈðæts əˈmeɪzɪŋ/,wow-thats-uh-MAY-zing,"You made this cake? Wow, that's amazing!",這個蛋糕是你做的？哇，太厲害了！,amazing 重音在 MAY
+rx-14,Are you serious?,你是說真的嗎？,/ɑr ju ˈsɪriəs/,ar-yoo-SEER-ee-us,Are you serious? It's free?,真的假的？免費？,
+rx-15,I hope so.,希望如此。,/aɪ ˈhoʊp ˌsoʊ/,eye-HOHP-soh,"""Will it be sunny tomorrow?"" ""I hope so!""",「明天會出太陽嗎？」「希望會！」,不希望的話說 I hope not
+rx-16,I don't think so.,我不這麼認為；應該不會。,/aɪ ˈdoʊnt ˈθɪŋk ˌsoʊ/,eye-dohnt-THINK-soh,"""Is the store open now?"" ""I don't think so.""",「那家店現在有開嗎？」「應該沒有。」,英文習慣說 I don't think...，不說 I think... not
+rx-17,Never mind.,算了；沒事。,/ˌnɛvɚ ˈmaɪnd/,nev-er-MYND,Never mind. I found my keys.,沒事了，我找到鑰匙了。,意思是「算了、不用了」；別人道歉時不要回這句
+rx-18,No problem.,沒問題；不客氣。,/ˌnoʊ ˈprɑbləm/,no-PRAH-blum,"""Thanks for your help!"" ""No problem.""",「謝謝你幫忙！」「不客氣。」,
+rx-19,Don't worry about it.,別擔心；沒關係。,/ˌdoʊnt ˈwɝi əˌbaʊt ɪt/,dohnt-WUR-ee-uh-bout-it,"""Sorry I'm late!"" ""Don't worry about it.""",「抱歉我遲到了！」「沒關係。」,別人跟你道歉時，用這句回答
+rx-20,Good idea!,好主意！,/ˌɡʊd aɪˈdiə/,good-eye-DEE-uh,"""Let's take a taxi."" ""Good idea!""",「我們搭計程車吧。」「好主意！」,idea 有三個音節，重音在 DEE
+rx-21,Exactly!,沒錯！就是這樣！,/ɪɡˈzæktli/,ig-ZAKT-lee,"""So it's cheaper online?"" ""Exactly!""",「所以網路上買比較便宜？」「沒錯！」,
+rx-22,Take care!,保重！,/ˌteɪk ˈkɛr/,tayk-KAIR,See you next week. Take care!,下週見，保重！,道別時說，比 bye 更溫暖
+rx-23,Have a good one!,祝你有美好的一天！,/hæv ə ˈɡʊd ˌwʌn/,hav-uh-GOOD-wun,Thanks! Have a good one!,謝謝！祝你有美好的一天！,跟店員道別常說；one 指的是 day
+rx-24,You too!,你也是！,/ˈju ˌtu/,YOO-too,"""Have a nice weekend!"" ""You too!""",「週末愉快！」「你也是！」,別人祝福你時回 You too，不要回 Me too

@@ -1,0 +1,26 @@
+{
+ "_help": "Extra topic decks, not tied to a unit. Set \"publish\": false to hide one. type: vocab (same columns as the unit CSVs, minus unit_*) or fix (wrong/correct sentences). Shadowing is built from content/shadowing/sentences.csv.",
+ "decks": [
+  {"id": "survival", "type": "vocab", "publish": true,
+   "title_en": "Survival phrases", "title_zh": "救命句：聽不懂時怎麼說",
+   "desc_zh": "聽不懂、想不起單字、想確認意思的時候，馬上用得到"},
+  {"id": "reactions", "type": "vocab", "publish": true,
+   "title_en": "Reactions & replies", "title_zh": "聊天回應：讓對話接得下去",
+   "desc_zh": "That's great!、Me neither、Sounds good……聊天時最常用的回應"},
+  {"id": "chinglish", "type": "fix", "publish": true,
+   "title_en": "Common Chinglish fixes", "title_zh": "中式英文改正",
+   "desc_zh": "華人最常犯的英文錯誤，看錯句、說出正確的句子"},
+  {"id": "phrasal-verbs", "type": "vocab", "publish": true,
+   "title_en": "Everyday phrasal verbs", "title_zh": "生活常用動詞片語",
+   "desc_zh": "turn on、put on、find out……美國人天天都在用的動詞片語"},
+  {"id": "taiwan-life", "type": "vocab", "publish": true,
+   "title_en": "Life in Taiwan", "title_zh": "用英文介紹台灣生活",
+   "desc_zh": "夜市、悠遊卡、垃圾車……跟外國朋友聊台灣日常"},
+  {"id": "holidays", "type": "vocab", "publish": true,
+   "title_en": "Holidays & celebrations", "title_zh": "節日與慶祝",
+   "desc_zh": "聖誕節、跨年、過年、中秋……節日的說法和祝福語"},
+  {"id": "shadowing", "type": "shadowing", "publish": true,
+   "title_en": "Shadowing sentences", "title_zh": "跟讀句子",
+   "desc_zh": "跟讀頁的句子做成卡片：聽了跟著唸，或看中文說出整句"}
+ ]
+}

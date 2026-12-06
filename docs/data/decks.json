@@ -1,5 +1,5 @@
 {
- "built": "2026-10-12",
+ "built": "2026-12-06",
  "decks": [
   {
    "id": "everything",
@@ -52,6 +52,110 @@
    "notes": 56,
    "updated": "2026-10-12",
    "fingerprint": "fcb73f08dad346f8"
+  },
+  {
+   "id": "topics",
+   "file": "decks/topics.apkg",
+   "title_en": "All topic decks",
+   "title_zh": "全部主題卡片",
+   "kind": "topic",
+   "unit_no": null,
+   "desc_zh": "一次下載所有主題卡片（救命句、聊天回應、中式英文、動詞片語、台灣生活、節日、跟讀）。和「全部卡片」分開，想多練再加。",
+   "cards": 483,
+   "notes": 196,
+   "updated": "2026-12-06",
+   "fingerprint": "112bd9facce36577"
+  },
+  {
+   "id": "topic-survival",
+   "file": "decks/topic-survival.apkg",
+   "title_en": "Survival phrases",
+   "title_zh": "救命句：聽不懂時怎麼說",
+   "desc_zh": "聽不懂、想不起單字、想確認意思的時候，馬上用得到（24 個）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 72,
+   "notes": 24,
+   "updated": "2026-12-06",
+   "fingerprint": "79437ee255533ec6"
+  },
+  {
+   "id": "topic-reactions",
+   "file": "decks/topic-reactions.apkg",
+   "title_en": "Reactions & replies",
+   "title_zh": "聊天回應：讓對話接得下去",
+   "desc_zh": "That's great!、Me neither、Sounds good……聊天時最常用的回應（24 個）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 72,
+   "notes": 24,
+   "updated": "2026-12-06",
+   "fingerprint": "59263b1b558d846d"
+  },
+  {
+   "id": "topic-chinglish",
+   "file": "decks/topic-chinglish.apkg",
+   "title_en": "Common Chinglish fixes",
+   "title_zh": "中式英文改正",
+   "desc_zh": "華人最常犯的英文錯誤，看錯句、說出正確的句子（30 句）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 30,
+   "notes": 30,
+   "updated": "2026-12-06",
+   "fingerprint": "6ee3ae28e3410c5c"
+  },
+  {
+   "id": "topic-phrasal-verbs",
+   "file": "decks/topic-phrasal-verbs.apkg",
+   "title_en": "Everyday phrasal verbs",
+   "title_zh": "生活常用動詞片語",
+   "desc_zh": "turn on、put on、find out……美國人天天都在用的動詞片語（24 個）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 72,
+   "notes": 24,
+   "updated": "2026-12-06",
+   "fingerprint": "82f0a1e8c6230632"
+  },
+  {
+   "id": "topic-taiwan-life",
+   "file": "decks/topic-taiwan-life.apkg",
+   "title_en": "Life in Taiwan",
+   "title_zh": "用英文介紹台灣生活",
+   "desc_zh": "夜市、悠遊卡、垃圾車……跟外國朋友聊台灣日常（24 個）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 72,
+   "notes": 24,
+   "updated": "2026-12-06",
+   "fingerprint": "624771692733aac2"
+  },
+  {
+   "id": "topic-holidays",
+   "file": "decks/topic-holidays.apkg",
+   "title_en": "Holidays & celebrations",
+   "title_zh": "節日與慶祝",
+   "desc_zh": "聖誕節、跨年、過年、中秋……節日的說法和祝福語（25 個）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 75,
+   "notes": 25,
+   "updated": "2026-12-06",
+   "fingerprint": "62d20e83d507d238"
+  },
+  {
+   "id": "topic-shadowing",
+   "file": "decks/topic-shadowing.apkg",
+   "title_en": "Shadowing sentences",
+   "title_zh": "跟讀句子",
+   "desc_zh": "跟讀頁的句子做成卡片：聽了跟著唸，或看中文說出整句（45 句）",
+   "kind": "topic",
+   "unit_no": null,
+   "cards": 90,
+   "notes": 45,
+   "updated": "2026-12-06",
+   "fingerprint": "4245c06ea0af1bfd"
   }
  ]
 }

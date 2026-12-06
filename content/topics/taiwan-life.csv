@@ -1,0 +1,25 @@
+﻿id,english,chinese,ipa,sounds_like,example,example_zh,tip_zh
+tw-01,night market,夜市,/ˈnaɪt ˌmɑrkɪt/,NITE-mar-kit,Let's get dinner at the night market.,我們去夜市吃晚餐吧。,
+tw-02,street food,路邊小吃,/ˈstrit ˌfud/,STREET-food,Taiwan's street food is the best.,台灣的小吃最棒了。,str 連在一起唸，中間不要加母音
+tw-03,stinky tofu,臭豆腐,/ˌstɪŋki ˈtoʊfu/,STING-kee-TOH-foo,"Stinky tofu smells bad, but it tastes great.",臭豆腐聞起來很臭，但吃起來很棒。,tofu 美式唸 TOH-foo
+tw-04,bubble tea,珍珠奶茶,/ˈbʌbəl ˌti/,BUB-ul-tee,"I'd like a large bubble tea, half sugar.",我要一杯大杯珍奶，半糖。,也叫 boba；b 要先閉上嘴唇
+tw-05,convenience store,便利商店,/kənˈvinjəns ˌstɔr/,kun-VEEN-yuns-stor,There's a convenience store on every corner.,每個轉角都有便利商店。,重音在 VEEN
+tw-06,EasyCard,悠遊卡,/ˈizi ˌkɑrd/,EE-zee-kard,You can pay with your EasyCard at 7-Eleven.,在 7-11 可以用悠遊卡付錢。,外國人也會說 transit card
+tw-07,top up,加值,/ˌtɑp ˈʌp/,tah-PUP,I need to top up my EasyCard.,我要幫悠遊卡加值。,連起來唸：tah-PUP
+tw-08,helmet,安全帽,/ˈhɛlmɪt/,HEL-mit,Always wear a helmet on a scooter.,騎機車一定要戴安全帽。,不要說 safety hat
+tw-09,traffic jam,塞車,/ˈtræfɪk ˌdʒæm/,TRAF-ik-jam,Sorry I'm late. There was a traffic jam.,抱歉我遲到了，路上塞車。,
+tw-10,earthquake,地震,/ˈɝθˌkweɪk/,URTH-kwayk,Did you feel the earthquake last night?,你昨晚有感覺到地震嗎？,earth 的 th 要咬舌
+tw-11,temple,廟,/ˈtɛmpəl/,TEM-pul,We visited an old temple in Lukang.,我們去鹿港參觀了一間老廟。,
+tw-12,hot spring,溫泉,/ˈhɑt ˌsprɪŋ/,HAHT-spring,Beitou is famous for its hot springs.,北投以溫泉聞名。,spr 三個子音連著唸
+tw-13,garbage truck,垃圾車,/ˈɡɑrbɪdʒ ˌtrʌk/,GAR-bij-truk,The garbage truck comes at eight. I can hear the music!,垃圾車八點來，我聽到音樂了！,外國人都覺得台灣的垃圾車音樂很特別，是很好的聊天話題
+tw-14,recycling,資源回收,/riˈsaɪklɪŋ/,ree-SY-kling,Put the plastic bottles in the recycling.,把寶特瓶放到回收裡。,重音在 SY
+tw-15,food delivery,外送,/ˈfud dɪˌlɪvəri/,FOOD-dih-liv-uh-ree,Let's order food delivery tonight.,我們今晚叫外送吧。,delivery 重音在 LIV
+tw-16,breakfast shop,早餐店,/ˈbrɛkfəst ˌʃɑp/,BREK-fust-shahp,I get a sandwich at the breakfast shop every morning.,我每天早上在早餐店買三明治。,breakfast 唸 BREK-fust，不是 break-fast
+tw-17,soy milk,豆漿,/ˈsɔɪ ˌmɪlk/,SOY-milk,"Warm soy milk, no sugar, please.",溫豆漿，無糖，謝謝。,milk 結尾不要加「ㄜ」
+tw-18,high-speed rail,高鐵,/ˌhaɪ ˌspid ˈreɪl/,hy-speed-RAYL,It takes about ninety minutes to Kaohsiung by high-speed rail.,搭高鐵到高雄大約九十分鐘。,也叫 HSR；rail 的 r 和 l 都要清楚
+tw-19,YouBike,YouBike 公共自行車,/ˈjuˌbaɪk/,YOO-byke,I ride a YouBike to the MRT station.,我騎 YouBike 去捷運站。,腳踏車、機車用 ride，不是 drive
+tw-20,It's so crowded!,好多人喔！好擠！,/ɪts ˈsoʊ ˈkraʊdɪd/,its-SOH-KROW-did,It's so crowded at Shilin Night Market tonight!,士林夜市今晚好多人！,crowded 的 -ed 唸 /ɪd/
+tw-21,Have you tried ...?,你吃過（試過）……嗎？,/həv ju ˈtraɪd/,hav-yoo-TRYD,Have you tried pineapple cake? It's a famous Taiwanese snack.,你吃過鳳梨酥嗎？那是很有名的台灣點心。,問別人吃過、試過沒，用 Have you tried
+tw-22,You should try ...,你應該試試看……,/ju ʃəd ˈtraɪ/,yoo-shud-TRY,You should try the oyster omelet. It's delicious!,你應該試試看蚵仔煎，很好吃！,推薦東西給外國朋友時用
+tw-23,It's a Taiwanese tradition.,這是台灣的傳統。,/ɪts ə ˌtaɪwəˈniz trəˈdɪʃən/,its-uh-ty-wuh-NEEZ-truh-DISH-un,We eat these on Lunar New Year. It's a Taiwanese tradition.,我們過年會吃這個，這是台灣的傳統。,Taiwanese 重音在最後 NEEZ
+tw-24,wait in line,排隊,/ˌweɪt ɪn ˈlaɪn/,way-din-LINE,People wait in line for an hour at this restaurant.,大家在這家餐廳排隊排一個小時。,t 夾在中間變輕 d：way-din；英式說 queue

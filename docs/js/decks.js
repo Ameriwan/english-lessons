@@ -53,6 +53,7 @@ async function render() {
     ["unit", "每一課 By unit"],
     ["sounds", "發音 Sounds"],
     ["mistakes", "我的錯誤 My mistakes"],
+    ["topic", "主題卡片 Topic decks（加強練習 extra practice）"],
   ];
   for (const [kind, title] of groups) {
     const list = decks.filter(d => d.kind === kind).sort((a, b) => (b.unit_no || 0) - (a.unit_no || 0));

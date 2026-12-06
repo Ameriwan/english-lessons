@@ -1,0 +1,25 @@
+﻿id,english,chinese,ipa,sounds_like,example,example_zh,tip_zh
+sv-01,Sorry?,什麼？（沒聽清楚時）,/ˈsɑri/,SAH-ree?,Sorry? I didn't hear you.,什麼？我沒聽到。,語調往上揚＝「請再說一次」；往下＝「對不起」
+sv-02,I didn't catch that.,我沒聽清楚。,/aɪ ˈdɪdənt ˈkætʃ ˌðæt/,eye-DID-unt-KATCH-that,"Sorry, I didn't catch your name.",抱歉，我沒聽清楚你的名字。,catch 在這裡是「聽到、聽懂」
+sv-03,What does that mean?,那是什麼意思？,/ˈwʌt dəz ˈðæt ˌmin/,wut-duz-THAT-meen,"What does ""awkward"" mean?",awkward 是什麼意思？,問單字：What does ＋單字＋ mean? 不要說 What is the meaning
+sv-04,How do you say this in English?,這個用英文怎麼說？,/ˈhaʊ də jə ˈseɪ ðɪs ɪn ˈɪŋɡlɪʃ/,how-duh-yuh-SAY-this-in-ING-glish,"Excuse me, how do you say this in English?",不好意思，這個用英文怎麼說？,不要說 How to say...?，那不是完整的問句
+sv-05,"Could you repeat that, please?",可以請你再說一次嗎？,/kʊd ju rɪˈpit ˌðæt ˌpliz/,kud-joo-ree-PEET-that-pleez,"Could you repeat that, please? It's really noisy here.",可以請你再說一次嗎？這裡好吵。,could you 連起來唸成 kud-joo
+sv-06,Could you write it down?,可以幫我寫下來嗎？,/kʊd ju ˈraɪt ɪt ˈdaʊn/,kud-joo-RY-dit-DOWN,Could you write it down for me? Thanks.,可以幫我寫下來嗎？謝謝。,write it 的 t 變成輕輕的 d：RY-dit
+sv-07,I'm not sure what you mean.,我不太確定你的意思。,/aɪm ˈnɑt ˈʃʊr ˈwʌt ju ˌmin/,aim-not-SHOOR-wut-yoo-meen,"Sorry, I'm not sure what you mean.",抱歉，我不太確定你的意思。,
+sv-08,Do you mean ...?,你的意思是……嗎？,/də ju ˈmin/,duh-yoo-MEEN,Do you mean this Friday or next Friday?,你是說這個星期五，還是下個星期五？,用來確認自己有沒有聽懂
+sv-09,Just a second.,等一下。,/ˌdʒʌst ə ˈsɛkənd/,just-uh-SEK-und,Just a second. I'm looking for the word.,等一下，我在想那個字。,second 在這裡是「一下下」，不是「第二」
+sv-10,How do you pronounce this word?,這個字怎麼唸？,/ˈhaʊ də jə prəˈnaʊns ðɪs ˈwɝd/,how-duh-yuh-pruh-NOWNS-this-WURD,"Excuse me, how do you pronounce this word?",不好意思，這個字怎麼唸？,pronounce 重音在 NOUNCE；名詞是 pronunciation
+sv-11,What's the word for that?,那個東西英文叫什麼？,/ˈwʌts ðə ˈwɝd fɚ ˌðæt/,wuts-thuh-WURD-fer-that,You use it to open a bottle. What's the word for that?,用來開瓶子的那個……英文叫什麼？,想不起單字時，先形容它，再問這句
+sv-12,What's this called in English?,這個英文叫什麼？,/ˈwʌts ðɪs ˈkɔld ɪn ˈɪŋɡlɪʃ/,wuts-this-KAWLD-in-ING-glish,"Excuse me, what's this called in English?",不好意思，這個英文叫什麼？,指著東西問最快！called 的 -ed 唸 /d/
+sv-13,I mean ...,我的意思是……；我是說……,/aɪ ˈmin/,eye-MEEN,"I live in Taipei. I mean, New Taipei.",我住台北，我是說，新北。,說錯了想改口，加一句 I mean 就好
+sv-14,Is that right?,這樣對嗎？,/ɪz ˈðæt ˈraɪt/,iz-that-RITE,So the meeting is at three. Is that right?,所以會議是三點，對嗎？,句尾語調往上揚
+sv-15,Can you speak a little louder?,可以說大聲一點嗎？,/kən ju ˈspik ə ˌlɪɾəl ˈlaʊdɚ/,kun-yoo-SPEEK-uh-lid-ul-LOW-der,"Sorry, can you speak a little louder? It's noisy here.",抱歉，可以說大聲一點嗎？這裡很吵。,little 的 tt 唸成輕輕的 d：lid-ul
+sv-16,Can you give me an example?,可以舉個例子嗎？,/kən ju ˈɡɪv mi ən ɪɡˈzæmpəl/,kun-yoo-GIV-mee-un-ig-ZAM-pul,I don't get it. Can you give me an example?,我不懂，可以舉個例子嗎？,example 重音在 ZAM，開頭唸 ig-z
+sv-17,I don't understand.,我不懂；我聽不懂。,/aɪ ˈdoʊnt ˌʌndɚˈstænd/,eye-DOHNT-un-der-STAND,"Sorry, I don't understand. Can you explain it again?",抱歉，我聽不懂，可以再解釋一次嗎？,聽不懂時說 I don't understand，不是 I don't know（不知道）
+sv-18,Can you help me?,可以幫我一下嗎？,/kən ju ˈhɛlp mi/,kun-yoo-HELP-mee,"Excuse me, can you help me? I think I'm lost.",不好意思，可以幫我一下嗎？我好像迷路了。,help 結尾的 lp 要唸完整，不要加「ㄜ」
+sv-19,"One more time, please.",請再一次。,/ˈwʌn ˌmɔr ˈtaɪm ˌpliz/,WUN-mor-TIME-pleez,"One more time, please. I want to practice.",請再一次，我想練習。,one 唸 WUN，跟 won 同音
+sv-20,Am I saying it right?,我這樣唸對嗎？,/æm aɪ ˈseɪɪŋ ɪt ˈraɪt/,am-eye-SAY-ing-it-RITE,"Three, thirteen, thirty. Am I saying it right?",Three、thirteen、thirty，我這樣唸對嗎？,練習發音時，直接問老師這句
+sv-21,Is this correct?,這樣寫對嗎？,/ɪz ðɪs kəˈrɛkt/,iz-this-kuh-REKT,"I wrote ""See you on Monday."" Is this correct?",我寫了「See you on Monday.」，這樣對嗎？,correct 重音在後；r 不要唸成 l
+sv-22,I'm still learning English.,我還在學英文。,/aɪm ˈstɪl ˈlɝnɪŋ ˈɪŋɡlɪʃ/,aim-STIL-LUR-ning-ING-glish,Please speak slowly. I'm still learning English.,請說慢一點，我還在學英文。,比說「我英文很爛」更正面，對方通常會更有耐心
+sv-23,What did you say?,你剛剛說什麼？,/ˈwʌt dɪd ju ˈseɪ/,wut-did-joo-SAY,"Sorry, what did you say? The TV was too loud.",抱歉，你剛剛說什麼？電視太大聲了。,直接說有點衝，前面加 Sorry 比較客氣
+sv-24,Got it.,懂了；了解。,/ˈɡɑt ɪt/,GAH-dit,"Turn left, then right. Got it, thanks!",先左轉再右轉。了解，謝謝！,got it 連起來，t 變成輕輕的 d：GAH-dit
